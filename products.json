@@ -1,0 +1,78 @@
+[
+  {
+    "id": "SP01",
+    "name": "The Starry Night",
+    "price": 450000,
+    "oldPrice": 600000,
+    "category": "Phong cảnh",
+    "image": "images/slider1.jpg",
+    "description": "Bầu trời đêm huyền ảo với những vòng xoáy ánh sáng và sắc xanh đầy mê hoặc.",
+    "size": "60 x 80 cm",
+    "badge": "SALE"
+  },
+  {
+    "id": "SP02",
+    "name": "Starry Night Over the Rhône",
+    "price": 420000,
+    "category": "Phong cảnh",
+    "image": "images/slider2.jpg",
+    "description": "Khung cảnh ven sông về đêm với ánh đèn phản chiếu lung linh trên mặt nước.",
+    "size": "60 x 80 cm",
+    "badge": "NEW"
+  },
+  {
+    "id": "SP03",
+    "name": "The Potato Eaters",
+    "price": 350000,
+    "category": "Đời sống",
+    "image": "images/slider3.jpg",
+    "description": "Khắc họa cuộc sống giản dị của người nông dân qua bữa cơm dưới ánh đèn dầu.",
+    "size": "50 x 70 cm"
+  },
+  {
+    "id": "SP04",
+    "name": "Wheatfield With Crows",
+    "price": 390000,
+    "category": "Phong cảnh",
+    "image": "images/slider4.jpg",
+    "description": "Cánh đồng lúa vàng dưới bầu trời giông bão cùng đàn quạ bay trong gió.",
+    "size": "50 x 100 cm"
+  },
+  {
+    "id": "SP05",
+    "name": "Almond Blossoms",
+    "price": 480000,
+    "category": "Tĩnh vật & Hoa",
+    "image": "images/slider5.jpg",
+    "description": "Những nhành hoa hạnh nhân nở rộ trên nền trời xanh, mang sắc xuân tươi mới.",
+    "size": "60 x 70 cm"
+  },
+  {
+    "id": "SP06",
+    "name": "Sunflowers",
+    "price": 520000,
+    "category": "Tĩnh vật & Hoa",
+    "image": "images/img3.jpg",
+    "description": "Bình hoa hướng dương rực rỡ sắc vàng, tràn đầy sức sống và ấm áp.",
+    "size": "60 x 75 cm",
+    "badge": "HOT"
+  },
+  {
+    "id": "SP07",
+    "name": "Self-Portrait with Bandaged Ear",
+    "price": 460000,
+    "category": "Chân dung",
+    "image": "images/img4.jpg",
+    "description": "Bức chân dung tự họa với gam màu xanh lục mạnh mẽ và ánh nhìn đầy nội tâm.",
+    "size": "50 x 60 cm"
+  },
+  {
+    "id": "SP08",
+    "name": "Self-Portrait",
+    "price": 430000,
+    "category": "Chân dung",
+    "image": "images/img1.jpg",
+    "description": "Chân dung tự họa hòa cùng nền hoa hạnh nhân và những vòng xoáy đặc trưng.",
+    "size": "50 x 60 cm"
+  }
+]
