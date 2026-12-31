@@ -34,7 +34,7 @@ try {
              class="w-100 rounded"
              alt="${esc(p.name)}">
       </div>
-      <div>class="col-md-6">
+      <div class="col-md-6">
         <h1 class="fs-3 fw-bold">${esc(p.name)}</h1>
         <h3 class="text-danger">${money(p.price)}</h3>
         <p>${esc(p.description)}</p>
