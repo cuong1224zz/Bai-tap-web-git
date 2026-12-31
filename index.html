@@ -14,80 +14,8 @@
     <header class="bg-white text-center">
       <img src="images/banner.jpg" class="img-fluid top-banner" alt="Banner">
     </header>
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-      <div class="container">
-        <a class="navbar-brand" href="index.html">
-          <img src="images/logo.png" width="35" alt="Logo">
-        </a>
-        <button
-          class="navbar-toggler"
-          type="button"
-          data-bs-toggle="collapse"
-          data-bs-target="#nav"
-        >
-          <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="nav">
-          <ul class="navbar-nav mx-auto gap-lg-3">
-            <li class="nav-item">
-              <a class="nav-link active" href="index.html">Trang chủ</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="#products">Sản phẩm</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="explore.html">Khám phá</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="favorites.html">Yêu thích</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="login.html">Đăng nhập</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="register.html">Đăng ký</a>
-            </li>
-          </ul>
-          <span id="accountName" class="text-white me-2"></span>
-          <button id="logout" class="btn btn-outline-light btn-sm d-none me-2">
-            Đăng xuất
-          </button>
-          <button
-            class="btn btn-outline-light"
-            data-bs-toggle="modal"
-            data-bs-target="#cartModal"
-          >
-            Giỏ hàng
-            <span id="cart-count" class="badge bg-danger">0</span>
-          </button>
-        </div>
-      </div>
-    </nav>
-    <section class="bg-danger py-3">
-      <div class="container d-flex justify-content-between align-items-center flex-wrap gap-2">
-        <a href="index.html" class="text-white text-decoration-none">
-          Trang chủ
-        </a>
-        <a href="#slider" class="text-white text-decoration-none">
-          Giới thiệu
-        </a>
-        <a href="#products" class="text-white text-decoration-none">
-          Sản phẩm
-        </a>
-        <a href="#products" class="text-white text-decoration-none">
-          Bộ sưu tập
-        </a>
-        <a href="#contact" class="text-white text-decoration-none"> Liên hệ </a>
-        <button
-          class="btn btn-light btn-sm"
-          data-bs-toggle="modal"
-          data-bs-target="#addressModal"
-        >
-          Chọn địa chỉ
-        </button>
-      </div>
-    </section>
-    <main class="container py-4">
+    <div id="navbar"></div>
+    <main class="container py-4 flex-grow-1">
       <section class="row g-3">
         <div class="col-lg-8">
           <div
@@ -104,7 +32,7 @@
                   alt="The Starry Night"
                 >
                 <div class="carousel-caption">
-                  <h5>The Starry Night (1889)</h5>
+                  <h5>The Starry Night</h5>
                 </div>
               </div>
               <div class="carousel-item">
@@ -124,7 +52,7 @@
                   alt="The Potato Eaters"
                 >
                 <div class="carousel-caption">
-                  <h5>The Potato Eaters (1885)</h5>
+                  <h5>The Potato Eaters</h5>
                 </div>
               </div>
               <div class="carousel-item">
@@ -149,22 +77,20 @@
               </div>
             </div>
             <button
-              class="carousel-control-prev"
               type="button"
+              class="carousel-control-prev"
               data-bs-target="#slider"
               data-bs-slide="prev"
             >
               <span class="carousel-control-prev-icon"></span>
-              <span class="visually-hidden">Trước</span>
             </button>
             <button
-              class="carousel-control-next"
               type="button"
+              class="carousel-control-next"
               data-bs-target="#slider"
               data-bs-slide="next"
             >
               <span class="carousel-control-next-icon"></span>
-              <span class="visually-hidden">Sau</span>
             </button>
           </div>
           <div class="d-flex justify-content-center flex-wrap gap-2 mt-2">
@@ -246,348 +172,19 @@
         >
       </section>
       <section id="products">
-        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
-          <h2 class="fs-4 fw-bold mb-0">Sản phẩm nổi bật</h2>
-          <input
-            type="search"
-            id="search"
-            class="form-control search-box"
-            placeholder="Tìm kiếm tranh..."
-            aria-label="Tìm kiếm tranh"
-          >
-        </div>
-        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
-          <div class="col product-item" data-name="The Starry Night">
-            <article class="card h-100 border-0 shadow-sm position-relative">
-              <span class="badge bg-danger position-absolute top-0 start-0 m-3">
-                SALE
-              </span>
-              <img
-                src="images/slider1.jpg"
-                class="card-img-top product-img"
-                alt="The Starry Night"
-              >
-              <div class="card-body d-flex flex-column">
-                <p class="text-secondary small mb-1">TRANH · SP01</p>
-                <h3 class="fs-5">The Starry Night</h3>
-                <p>
-                  <del class="text-secondary">600.000 đ</del>
-                  <span class="text-danger fw-bold ms-2">450.000 đ</span>
-                </p>
-                <div class="d-flex gap-2 mt-auto">
-                  <button
-                    class="btn btn-danger flex-grow-1"
-                    data-name="The Starry Night"
-                    data-price="450000"
-                    onclick="addToCart(this)"
-                  >
-                    Thêm vào giỏ
-                  </button>
-                  <button
-                    class="btn btn-outline-danger"
-                    data-bs-toggle="modal"
-                    data-bs-target="#productModal"
-                    data-name="The Starry Night"
-                    data-image="images/slider1.jpg"
-                    data-description="Bầu trời đêm huyền ảo với những vòng xoáy ánh sáng và sắc xanh đầy mê hoặc."
-                  >
-                    Chi tiết
-                  </button>
-                </div>
-              </div>
-            </article>
-          </div>
-          <div class="col product-item" data-name="Starry Night Over the Rhône">
-            <article class="card h-100 border-0 shadow-sm position-relative">
-              <span
-                class="badge bg-success position-absolute top-0 start-0 m-3"
-              >
-                NEW
-              </span>
-              <img
-                src="images/slider2.jpg"
-                class="card-img-top product-img"
-                alt="Starry Night Over the Rhône"
-              >
-              <div class="card-body d-flex flex-column">
-                <p class="text-secondary small mb-1">TRANH · SP02</p>
-                <h3 class="fs-5">Starry Night Over the Rhône</h3>
-                <p class="text-danger fw-bold">420.000 đ</p>
-                <div class="d-flex gap-2 mt-auto">
-                  <button
-                    class="btn btn-danger flex-grow-1"
-                    data-name="Starry Night Over the Rhône"
-                    data-price="420000"
-                    onclick="addToCart(this)"
-                  >
-                    Thêm vào giỏ
-                  </button>
-                  <button
-                    class="btn btn-outline-danger"
-                    data-bs-toggle="modal"
-                    data-bs-target="#productModal"
-                    data-name="Starry Night Over the Rhône"
-                    data-image="images/slider2.jpg"
-                    data-description="Khung cảnh làng quê thanh bình với cây đa, mái đình và dòng sông thơ mộng."
-                  >
-                    Chi tiết
-                  </button>
-                </div>
-              </div>
-            </article>
-          </div>
-          <div class="col product-item" data-name="The Potato Eaters">
-            <article class="card h-100 border-0 shadow-sm">
-              <img
-                src="images/slider3.jpg"
-                class="card-img-top product-img"
-                alt="The Potato Eaters"
-              >
-              <div class="card-body d-flex flex-column">
-                <p class="text-secondary small mb-1">TRANH · SP03</p>
-                <h3 class="fs-5">The Potato Eaters</h3>
-                <p class="text-danger fw-bold">350.000 đ</p>
-                <div class="d-flex gap-2 mt-auto">
-                  <button
-                    class="btn btn-danger flex-grow-1"
-                    data-name="The Potato Eaters"
-                    data-price="350000"
-                    onclick="addToCart(this)"
-                  >
-                    Thêm vào giỏ
-                  </button>
-                  <button
-                    class="btn btn-outline-danger"
-                    data-bs-toggle="modal"
-                    data-bs-target="#productModal"
-                    data-name="The Potato Eaters"
-                    data-image="images/slider3.jpg"
-                    data-description="Khắc họa cuộc sống giản dị của người nông dân qua bữa cơm dưới ánh đèn dầu."
-                  >
-                    Chi tiết
-                  </button>
-                </div>
-              </div>
-            </article>
-          </div>
-          <div class="col product-item" data-name="Wheatfield With Crows">
-            <article class="card h-100 border-0 shadow-sm">
-              <img
-                src="images/slider4.jpg"
-                class="card-img-top product-img"
-                alt="Wheatfield With Crows"
-              >
-              <div class="card-body d-flex flex-column">
-                <p class="text-secondary small mb-1">TRANH · SP04</p>
-                <h3 class="fs-5">Wheatfield With Crows</h3>
-                <p class="text-danger fw-bold">390.000 đ</p>
-                <div class="d-flex gap-2 mt-auto">
-                  <button
-                    class="btn btn-danger flex-grow-1"
-                    data-name="Wheatfield With Crows"
-                    data-price="390000"
-                    onclick="addToCart(this)"
-                  >
-                    Thêm vào giỏ
-                  </button>
-                  <button
-                    class="btn btn-outline-danger"
-                    data-bs-toggle="modal"
-                    data-bs-target="#productModal"
-                    data-name="Wheatfield With Crows"
-                    data-image="images/slider4.jpg"
-                    data-description="Vẻ đẹp bình dị của làng quê xưa, gợi nhớ những kỷ niệm tuổi thơ yên bình."
-                  >
-                    Chi tiết
-                  </button>
-                </div>
-              </div>
-            </article>
-          </div>
-          <div class="col product-item" data-name="Almond Blossoms">
-            <article class="card h-100 border-0 shadow-sm position-relative">
-              <img
-                src="images/slider5.jpg"
-                class="card-img-top product-img"
-                alt="Almond Blossoms"
-              >
-              <div class="card-body d-flex flex-column">
-                <p class="text-secondary small mb-1">TRANH · SP05</p>
-                <h3 class="fs-5">Almond Blossoms</h3>
-                <p class="text-danger fw-bold">480.000 đ</p>
-                <div class="d-flex gap-2 mt-auto">
-                  <button
-                    class="btn btn-danger flex-grow-1"
-                    data-name="Almond Blossoms"
-                    data-price="480000"
-                    onclick="addToCart(this)"
-                  >
-                    Thêm vào giỏ
-                  </button>
-                  <button
-                    class="btn btn-outline-danger"
-                    data-bs-toggle="modal"
-                    data-bs-target="#productModal"
-                    data-name="Almond Blossoms"
-                    data-image="images/slider5.jpg"
-                    data-description="Những cành hoa trắng trên nền trời xanh, tượng trưng cho hy vọng và sự khởi đầu mới."
-                  >
-                    Chi tiết
-                  </button>
-                </div>
-              </div>
-            </article>
-          </div>
-          <div class="col product-item" data-name="Tranh nghệ thuật">
-            <article class="card h-100 border-0 shadow-sm">
-              <img
-                src="images/img1.jpg"
-                class="card-img-top product-img"
-                alt="Tranh nghệ thuật"
-              >
-              <div class="card-body d-flex flex-column">
-                <p class="text-secondary small mb-1">TRANH · SP06</p>
-                <h3 class="fs-5">Tranh nghệ thuật</h3>
-                <p class="text-danger fw-bold">320.000 đ</p>
-                <div class="d-flex gap-2 mt-auto">
-                  <button
-                    class="btn btn-danger flex-grow-1"
-                    data-name="Tranh nghệ thuật"
-                    data-price="320000"
-                    onclick="addToCart(this)"
-                  >
-                    Thêm vào giỏ
-                  </button>
-                  <button
-                    class="btn btn-outline-danger"
-                    data-bs-toggle="modal"
-                    data-bs-target="#productModal"
-                    data-name="Tranh nghệ thuật"
-                    data-image="images/img1.jpg"
-                    data-description="Chân dung người họa sĩ kết hợp cùng những hình ảnh nghệ thuật đặc trưng, giàu cảm xúc."
-                  >
-                    Chi tiết
-                  </button>
-                </div>
-              </div>
-            </article>
-          </div>
-        </div>
+        <h1 class="fs-4 fw-bold">Sản phẩm nổi bật</h1>
+        <input
+          type="search"
+          id="q"
+          class="form-control mb-4"
+          placeholder="Tìm kiếm tranh..."
+        >
+        <div id="state"></div>
+        <div id="grid" class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4"></div>
       </section>
     </main>
-    <div class="modal fade" id="productModal" tabindex="-1">
-      <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content">
-          <div class="modal-header">
-            <h5 id="modalTitle" class="modal-title">Chi tiết sản phẩm</h5>
-            <button
-              class="btn-close"
-              data-bs-dismiss="modal"
-              aria-label="Đóng"
-            ></button>
-          </div>
-          <div class="modal-body">
-            <img id="modalImage" class="img-fluid w-100 rounded" alt="">
-            <p id="modalDescription" class="mt-3"></p>
-          </div>
-          <div class="modal-footer">
-            <button class="btn btn-secondary" data-bs-dismiss="modal">
-              Đóng
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="modal fade" id="cartModal" tabindex="-1">
-      <div class="modal-dialog modal-lg modal-dialog-centered">
-        <div class="modal-content">
-          <div class="modal-header">
-            <h5 class="modal-title">Giỏ hàng của bạn</h5>
-            <button
-              class="btn-close"
-              data-bs-dismiss="modal"
-              aria-label="Đóng"
-            ></button>
-          </div>
-          <div class="modal-body" id="cartItems"></div>
-          <div class="modal-footer">
-            <button id="clearCart" class="btn btn-outline-danger">
-              Xóa giỏ hàng
-            </button>
-            <button class="btn btn-secondary" data-bs-dismiss="modal">
-              Đóng
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="modal fade" id="addressModal" tabindex="-1">
-      <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content">
-          <div class="modal-header">
-            <h5 class="modal-title">Chọn địa chỉ nhận hàng</h5>
-            <button
-              class="btn-close"
-              data-bs-dismiss="modal"
-              aria-label="Đóng"
-            ></button>
-          </div>
-          <form id="addressForm">
-            <div class="modal-body">
-              <label class="form-label" for="city">Tỉnh / Thành phố</label>
-              <select id="city" class="form-select mb-3" required>
-                <option value="">Chọn thành phố</option>
-                <option>Hà Nội</option>
-                <option>Hồ Chí Minh</option>
-                <option>Đà Nẵng</option>
-              </select>
-              <label class="form-label" for="address">Địa chỉ cụ thể</label>
-              <input
-                type="text"
-                id="address"
-                class="form-control"
-                placeholder="Số nhà, tên đường..."
-                required
-              >
-            </div>
-            <div class="modal-footer">
-              <button type="submit" class="btn btn-danger">Xác nhận</button>
-            </div>
-          </form>
-        </div>
-      </div>
-    </div>
-    <footer id="contact" class="bg-dark text-white py-4 mt-auto">
-      <div class="container">
-        <div class="row g-3">
-          <div class="col-md-5">
-            <h5>Art Shop</h5>
-            <p>Website bán tranh và các sản phẩm nghệ thuật.</p>
-          </div>
-          <div class="col-md-4">
-            <h5>Liên kết</h5>
-            <a href="index.html" class="text-white text-decoration-none"
-              >Trang chủ</a
-            >
-            <br>
-            <a href="login.html" class="text-white text-decoration-none"
-              >Đăng nhập</a
-            >
-            <br>
-            <a href="register.html" class="text-white text-decoration-none"
-              >Đăng ký</a
-            >
-          </div>
-          <div class="col-md-3">
-            <h5>Liên hệ</h5>
-            <p>Hà Nội, Việt Nam</p>
-          </div>
-        </div>
-        <hr>
-        <p class="text-center mb-0">© 2026 Art Shop</p>
-      </div>
-    </footer>
+    <footer class="bg-dark text-white text-center py-4">© 2026 Art Shop</footer>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="script.js"></script>
+    <script type="module" src="home.js"></script>
   </body>
 </html>
