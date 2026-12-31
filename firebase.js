@@ -6,10 +6,12 @@ import {
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import { getFirestore } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_PROJECT.firebaseapp.com",
-  projectId: "YOUR_PROJECT",
-  appId: "YOUR_APP_ID",
+  apiKey: "AIzaSyDJetufU7FYvQ86fRyCXHzjspbw06y_oUg",
+  authDomain: "art-shop-2f95d.firebaseapp.com",
+  projectId: "art-shop-2f95d",
+  storageBucket: "art-shop-2f95d.firebasestorage.app",
+  messagingSenderId: "427914427402",
+  appId: "1:427914427402:web:ca147f54fd30e768b573f3"
 };
 export const configured = firebaseConfig.apiKey !== "YOUR_API_KEY";
 const app = configured ? initializeApp(firebaseConfig) : null;
@@ -43,7 +45,6 @@ export async function navbar() {
       <div class="container">
         <a class="navbar-brand" href="index.html">
           <img src="images/logo.png" width="35" alt="Logo">
-          Art Shop
         </a>
         <button class="navbar-toggler"
                 data-bs-toggle="collapse"
@@ -55,8 +56,8 @@ export async function navbar() {
             <a class="nav-link" href="index.html">Trang chủ</a>
             <a class="nav-link" href="explore.html">Khám phá</a>
             <a class="nav-link" href="favorites.html">Yêu thích</a>
-            <a class="nav-link" href="cart.html">
-              Giỏ hàng <span id="cart-count"></span>
+            <a class="nav-link text-warning" href="cart.html">
+              Giỏ hàng <span id="cart-count class="badge bg-danger""></span>
             </a>
           </div>
           <div id="authArea" class="navbar-nav"></div>
