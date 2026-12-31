@@ -213,3 +213,324 @@ if (logout) {
     window.location.href = "login.html";
   });
 }
+
+// ==========================================
+// PHẦN 7, 8, 9: DASHBOARD / MANAGE / CREATE-EDIT
+// ==========================================
+const ART_PRODUCTS_KEY = "artProducts";
+
+function getCurrentUser() {
+  const currentName = sessionStorage.getItem("artUser");
+  if (!currentName) return null;
+  const accounts = JSON.parse(localStorage.getItem("accounts") || "[]");
+  const matched = accounts.find((acc) => acc.name === currentName);
+  const email = matched ? matched.email : "";
+  const uid = email ? "user_" + btoa(unescape(encodeURIComponent(email))).replace(/=+$/, "") : currentName;
+  return {
+    uid: uid,
+    name: currentName,
+    email: email || "Chưa cập nhật",
+  };
+}
+
+function getAllArtProducts() {
+  return JSON.parse(localStorage.getItem(ART_PRODUCTS_KEY) || "[]");
+}
+
+function saveAllArtProducts(items) {
+  localStorage.setItem(ART_PRODUCTS_KEY, JSON.stringify(items));
+}
+
+function isAuthProtectedPage() {
+  return Boolean(
+    document.getElementById("profileName") ||
+      document.getElementById("manageList") ||
+      document.getElementById("itemForm"),
+  );
+}
+
+// --- Phần 7: dashboard.html (Route Guard + Thông tin tài khoản + Thống kê) ---
+function initDashboard() {
+  const profileNameEl = document.getElementById("profileName");
+  const profileEmailEl = document.getElementById("profileEmail");
+  const profileUidEl = document.getElementById("profileUid");
+  const totalProductsEl = document.getElementById("totalProducts");
+  const totalValueEl = document.getElementById("totalValue");
+  const recentActivityEl = document.getElementById("recentActivity");
+  const dashboardMessageEl = document.getElementById("dashboardMessage");
+
+  if (!profileNameEl && !totalProductsEl && !totalValueEl) return;
+
+  const currentUser = getCurrentUser();
+  if (!currentUser) {
+    window.location.href = "login.html";
+    return;
+  }
+
+  try {
+    if (profileNameEl) profileNameEl.textContent = currentUser.name;
+    if (profileEmailEl) profileEmailEl.textContent = currentUser.email;
+    if (profileUidEl) profileUidEl.textContent = currentUser.uid;
+
+    const myProducts = getAllArtProducts().filter(
+      (item) => item.userId === currentUser.uid,
+    );
+    const totalValue = myProducts.reduce(
+      (sum, item) => sum + Number(item.price || 0),
+      0,
+    );
+
+    if (totalProductsEl) totalProductsEl.textContent = myProducts.length;
+    if (totalValueEl) totalValueEl.textContent = formatMoney(totalValue);
+
+    if (recentActivityEl) {
+      if (myProducts.length === 0) {
+        recentActivityEl.textContent = "Chưa có dữ liệu hoạt động.";
+      } else {
+        const latest = myProducts[myProducts.length - 1];
+        const actionLabel = latest.updatedAt ? "Cập nhật" : "Thêm mới";
+        const timeStr = new Date(
+          latest.updatedAt || latest.createdAt || Date.now(),
+        ).toLocaleString("vi-VN");
+        recentActivityEl.textContent = `${actionLabel} "${latest.name}" lúc ${timeStr}.`;
+      }
+    }
+  } catch (err) {
+    if (dashboardMessageEl) {
+      dashboardMessageEl.className = "mt-3 text-danger";
+      dashboardMessageEl.textContent = "Không thể tải dữ liệu tài khoản.";
+    }
+  }
+}
+
+// --- Phần 8: manage.html (Danh sách cá nhân + Tìm kiếm + Xóa có xác nhận) ---
+let manageKeyword = "";
+
+function deleteArtProduct(id) {
+  const currentUser = getCurrentUser();
+  if (!currentUser) {
+    window.location.href = "login.html";
+    return;
+  }
+
+  const confirmed = confirm("Bạn có chắc chắn muốn xóa sản phẩm này không?");
+  if (!confirmed) return;
+
+  const all = getAllArtProducts();
+  const next = all.filter(
+    (item) => !(String(item.id) === String(id) && item.userId === currentUser.uid),
+  );
+  saveAllArtProducts(next);
+
+  const manageMessageEl = document.getElementById("manageMessage");
+  if (manageMessageEl) {
+    manageMessageEl.className = "mb-0 text-success";
+    manageMessageEl.textContent = "Đã xóa sản phẩm thành công.";
+  }
+  renderManageList();
+}
+
+function renderManageList() {
+  const tbody = document.getElementById("manageList");
+  const manageMessageEl = document.getElementById("manageMessage");
+  if (!tbody) return;
+
+  const currentUser = getCurrentUser();
+  if (!currentUser) {
+    window.location.href = "login.html";
+    return;
+  }
+
+  const myProducts = getAllArtProducts().filter(
+    (item) => item.userId === currentUser.uid,
+  );
+  const filtered = manageKeyword
+    ? myProducts.filter(
+        (item) =>
+          (item.name || "").toLowerCase().includes(manageKeyword) ||
+          (item.category || "").toLowerCase().includes(manageKeyword),
+      )
+    : myProducts;
+
+  tbody.innerHTML = "";
+  if (filtered.length === 0) {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td colspan="5" class="text-center text-secondary py-4">${
+      myProducts.length === 0
+        ? "Bạn chưa có sản phẩm nào."
+        : "Không tìm thấy sản phẩm phù hợp."
+    }</td>`;
+    tbody.appendChild(tr);
+    return;
+  }
+
+  filtered.forEach((item) => {
+    const tr = document.createElement("tr");
+    const imgSrc = item.image || "images/logo.png";
+    tr.innerHTML = `
+      <td style="width:90px">
+        <img src="" alt="" class="img-thumbnail" style="width:72px;height:54px;object-fit:cover">
+      </td>
+      <td class="fw-semibold item-name"></td>
+      <td class="item-category"></td>
+      <td>${formatMoney(Number(item.price || 0))}</td>
+      <td>
+        <div class="d-flex gap-2 flex-wrap">
+          <a href="create-edit.html?id=${encodeURIComponent(item.id)}" class="btn btn-sm btn-outline-primary">Sửa</a>
+          <button type="button" class="btn btn-sm btn-outline-danger" onclick="deleteArtProduct('${item.id}')">Xóa</button>
+        </div>
+      </td>
+    `;
+    const imgEl = tr.querySelector("img");
+    imgEl.src = imgSrc;
+    imgEl.alt = item.name || "Sản phẩm";
+    tr.querySelector(".item-name").textContent = item.name || "";
+    tr.querySelector(".item-category").textContent = item.category || "";
+    tbody.appendChild(tr);
+  });
+
+  if (manageMessageEl && !manageMessageEl.textContent) {
+    manageMessageEl.textContent = "";
+  }
+}
+
+const manageSearch = document.getElementById("manageSearch");
+if (manageSearch) {
+  manageSearch.addEventListener("input", function () {
+    manageKeyword = manageSearch.value.trim().toLowerCase();
+    renderManageList();
+  });
+}
+
+// --- Phần 9: create-edit.html (Thêm mới / Cập nhật qua ?id=...) ---
+function initCreateEdit() {
+  const form = document.getElementById("itemForm");
+  if (!form) return;
+
+  const currentUser = getCurrentUser();
+  if (!currentUser) {
+    window.location.href = "login.html";
+    return;
+  }
+
+  const params = new URLSearchParams(window.location.search);
+  const editId = params.get("id");
+
+  const pageTitleEl = document.getElementById("pageTitle");
+  const nameInput = document.getElementById("itemName");
+  const priceInput = document.getElementById("itemPrice");
+  const categoryInput = document.getElementById("itemCategory");
+  const imageInput = document.getElementById("itemImage");
+  const descInput = document.getElementById("itemDescription");
+
+  const nameErr = document.getElementById("itemNameError");
+  const priceErr = document.getElementById("itemPriceError");
+  const categoryErr = document.getElementById("itemCategoryError");
+  const formMsg = document.getElementById("formMessage");
+
+  const allItems = getAllArtProducts();
+  const editingItem = editId
+    ? allItems.find(
+        (item) => String(item.id) === String(editId) && item.userId === currentUser.uid,
+      )
+    : null;
+
+  if (pageTitleEl) {
+    pageTitleEl.textContent = editingItem
+      ? "Chỉnh sửa sản phẩm"
+      : "Thêm sản phẩm mới";
+  }
+
+  if (editingItem) {
+    if (nameInput) nameInput.value = editingItem.name || "";
+    if (priceInput) priceInput.value = editingItem.price ?? "";
+    if (categoryInput) categoryInput.value = editingItem.category || "";
+    if (imageInput) imageInput.value = editingItem.image || "";
+    if (descInput) descInput.value = editingItem.description || "";
+  }
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    if (nameErr) nameErr.textContent = "";
+    if (priceErr) priceErr.textContent = "";
+    if (categoryErr) categoryErr.textContent = "";
+    if (formMsg) {
+      formMsg.className = "mt-3 mb-0";
+      formMsg.textContent = "";
+    }
+
+    const name = nameInput ? nameInput.value.trim() : "";
+    const priceRaw = priceInput ? priceInput.value.trim() : "";
+    const price = Number(priceRaw);
+    const category = categoryInput ? categoryInput.value.trim() : "";
+    const image = imageInput ? imageInput.value.trim() : "";
+    const description = descInput ? descInput.value.trim() : "";
+
+    let hasError = false;
+    if (!name) {
+      if (nameErr) nameErr.textContent = "Vui lòng nhập tên sản phẩm.";
+      hasError = true;
+    }
+    if (priceRaw === "" || Number.isNaN(price) || price < 0) {
+      if (priceErr) priceErr.textContent = "Vui lòng nhập giá bán hợp lệ (>= 0).";
+      hasError = true;
+    }
+    if (!category) {
+      if (categoryErr) categoryErr.textContent = "Vui lòng chọn danh mục.";
+      hasError = true;
+    }
+    if (hasError) return;
+
+    const latest = getAllArtProducts();
+    if (editingItem) {
+      const idx = latest.findIndex(
+        (item) => String(item.id) === String(editingItem.id),
+      );
+      if (idx !== -1) {
+        latest[idx] = {
+          ...latest[idx],
+          name,
+          price,
+          category,
+          image,
+          description,
+          updatedAt: new Date().toISOString(),
+        };
+      }
+      saveAllArtProducts(latest);
+      if (formMsg) {
+        formMsg.className = "mt-3 mb-0 text-success";
+        formMsg.textContent = "Đã cập nhật sản phẩm. Đang chuyển hướng...";
+      }
+    } else {
+      latest.push({
+        id: "prod_" + Date.now(),
+        userId: currentUser.uid,
+        name,
+        price,
+        category,
+        image,
+        description,
+        createdAt: new Date().toISOString(),
+      });
+      saveAllArtProducts(latest);
+      if (formMsg) {
+        formMsg.className = "mt-3 mb-0 text-success";
+        formMsg.textContent = "Đã thêm sản phẩm mới. Đang chuyển hướng...";
+      }
+    }
+
+    setTimeout(function () {
+      window.location.href = "manage.html";
+    }, 400);
+  });
+}
+
+if (isAuthProtectedPage() && !getCurrentUser()) {
+  window.location.href = "login.html";
+} else {
+  initDashboard();
+  renderManageList();
+  initCreateEdit();
+}
