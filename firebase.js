@@ -57,7 +57,7 @@ export async function navbar() {
             <a class="nav-link" href="explore.html">Khám phá</a>
             <a class="nav-link" href="favorites.html">Yêu thích</a>
             <a class="nav-link text-warning" href="cart.html">
-              Giỏ hàng <span id="cart-count class="badge bg-danger""></span>
+            Giỏ hàng <span id="cart-count" class="badge bg-danger">0</span>
             </a>
           </div>
           <div id="authArea" class="navbar-nav"></div>
